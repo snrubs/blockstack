@@ -256,9 +256,6 @@ ZONE.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0],cs
   if(ay>=12&&ay>ax*1.2)gest=dy>0?'d':'u';else if(ax>=12&&ax>ay*1.6)gest='h'}
  if(gest==='h'){moved=true;while(dx-sc*cs>cs*.75){act('right');sc++}while(dx-sc*cs<-cs*.75){act('left');sc--}}
  else if(gest==='d'){moved=true;if(!softOn){softOn=true;softAcc=SOFT_MS}}},{passive:false});
-function onPiece(px,py){if(!cur)return false;const R=$('board').getBoundingClientRect(),c=R.width/W;if(!c)return false;
- const gx=(px-R.left)/c,gy=(py-R.top)/c,pad=.6;
- return cur.m.some((row,j)=>row.some((v,i)=>v&&gx>=cur.x+i-pad&&gx<=cur.x+i+1+pad&&gy>=cur.y+j-pad&&gy<=cur.y+j+1+pad))}
 const tEnd=e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy,dt=performance.now()-st;
  const wasSoft=softOn;softOn=false;
  // quick flick down (or up) = instant drop and lock; slow drag down = fast soft drop while finger is down
